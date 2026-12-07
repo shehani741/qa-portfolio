@@ -1,35 +1,38 @@
-# QA Portfolio – Test Automation
+# QA Portfolio – Test Automation & API Testing
 
 ![Tests](https://github.com/shehani741/qa-portfolio/actions/workflows/tests.yml/badge.svg)
 
-A hands-on portfolio project to build practical test automation skills with Python, pytest and CI/CD.
+Hands-on projects to build practical test automation skills with Python, pytest, Postman and CI/CD. All **22 automated tests** run in a GitHub Actions pipeline on every push.
 
-## Project 1: Network log parser with automated tests
+## Project 1: Network log parser test suite
 
-A small Python tool that parses network element log lines such as:
+A Python tool that parses network element log lines such as `2026-12-01 10:15:00 [ERROR] BTS-042: Link down on port 3`, counts entries by severity and filters failures.
 
-```
-2026-12-01 10:15:00 [ERROR] BTS-042: Link down on port 3
-```
+**10 automated tests** in `tests/test_log_parser.py`:
+- Positive tests: valid log lines are parsed correctly
+- Negative tests (parametrized): empty lines, garbage text, unknown levels, broken timestamps and empty messages are rejected
+- File-based test: a corrupted line in a log file is skipped
+- Logic and edge cases: counting by severity, filtering failures, empty input
 
-It extracts the timestamp, severity level, network element and message, counts entries by severity, and filters out failures (ERROR and CRITICAL).
+## Project 2: REST API testing
 
-### What the tests cover
+Testing the public [JSONPlaceholder](https://jsonplaceholder.typicode.com) REST API.
 
-The automated pytest suite has **10 tests**:
+**Postman:** a collection of 5 requests (GET, POST, PUT, DELETE and a 404 negative test) with test scripts checking status codes, response content and response time. Collection Runner result: **10 passed, 0 failed**.
 
-- **Positive tests**: valid log lines are parsed correctly
-- **Negative tests** (parametrized): empty lines, garbage text, unknown severity levels, broken timestamps and empty messages are rejected
-- **File-based test**: a log file containing a corrupted line is parsed and the bad line is skipped
-- **Logic and edge cases**: counting by severity, filtering failures, and handling empty input without crashing
+**Python automation:** **12 automated tests** in `tests/test_api.py` using `requests` and pytest:
+- GET single item, GET all items, filtering with query parameters
+- POST (201 Created), PUT and DELETE
+- Negative tests: missing and invalid IDs (404), unknown endpoint
+- Response checks: JSON content type and response time
 
-### CI pipeline
+## CI pipeline
 
-A GitHub Actions workflow runs the full test suite automatically on every push and pull request, so a broken change is caught within minutes.
+GitHub Actions runs the full suite on every push and pull request, so a broken change is caught within minutes.
 
 ## Tech stack
 
-Python · pytest · Git · GitHub Actions
+Python · pytest · requests · Postman · Git · GitHub Actions
 
 ## How to run locally
 
@@ -40,25 +43,8 @@ pip install -r requirements.txt
 pytest -v
 ```
 
-## Project structure
-
-```
-qa-portfolio/
-├── log_parser.py              # the log parser
-├── tests/
-│   └── test_log_parser.py     # automated test suite
-├── pytest.ini                 # pytest configuration
-├── requirements.txt           # dependencies
-└── .github/workflows/
-    └── tests.yml              # CI pipeline
-```
-
 ## What I learned
 
-- Designing test cases beyond the "happy path": invalid input, corrupted data and edge cases
-- Using parametrized tests to cover many inputs with less code
+- Designing test cases beyond the happy path: invalid input, corrupted data, edge cases and negative API tests
+- Testing REST APIs manually in Postman and automating the same checks in Python
 - Setting up and debugging a CI pipeline: the first workflow run failed because of a YAML indentation error in the trigger section, which I diagnosed from the GitHub Actions error annotation and fixed
-
-## Next
-
-Project 2: REST API testing with Postman and Python `requests`, added to the same CI pipeline.
